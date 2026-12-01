@@ -38,8 +38,10 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 public class SecurityConfig {
 
+  public static final String PATH_LOGS = "/api/logs";
+
   @Bean
-  SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+  SecurityFilterChain securityFilterChain(HttpSecurity http) {
     return http
         // Authentication uses only bearer headers, never cookies or browser login.
         .csrf(AbstractHttpConfigurer::disable)
@@ -48,9 +50,9 @@ public class SecurityConfig {
         .authorizeHttpRequests(authorize -> authorize
             // Preserve the original failure status on internal error dispatches.
             .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
-            .requestMatchers(HttpMethod.GET, "/api/logs").hasAuthority("SCOPE_read:all:tbd")
-            .requestMatchers(HttpMethod.HEAD, "/api/logs").hasAuthority("SCOPE_read:all:tbd")
-            .requestMatchers(HttpMethod.POST, "/api/logs").hasAuthority("SCOPE_write:all:tbd")
+            .requestMatchers(HttpMethod.GET, PATH_LOGS).hasAuthority("SCOPE_read:all:tbd")
+            .requestMatchers(HttpMethod.HEAD, PATH_LOGS).hasAuthority("SCOPE_read:all:tbd")
+            .requestMatchers(HttpMethod.POST, PATH_LOGS).hasAuthority("SCOPE_write:all:tbd")
             .anyRequest().authenticated())
         .oauth2ResourceServer(resourceServer -> resourceServer.jwt(withDefaults()))
         .build();

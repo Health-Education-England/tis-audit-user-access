@@ -5,5 +5,3 @@ spring:
       resourceserver:
         jwt:
           issuer-uri: https://foo-issuer.tis.nhs.uk
-          audiences:
-            - foo-test

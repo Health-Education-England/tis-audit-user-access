@@ -23,15 +23,16 @@ components:
       description: |
         OAuth 2 access token for a service account, obtained from the authorization server
         using the client credentials grant and sent as `Authorization: Bearer <access-token>`.
-        The token must be a signed JWT from the configured issuer, include this API's audience
-        and grant the scope listed in each operation's security requirement.
+        The token must be a signed JWT from the configured issuer and grant required scope.
 
   headers:
     WWW-Authenticate:
       description: The bearer authentication challenge defined by RFC 6750.
       schema:
         type: string
-      example: Bearer error="insufficient_scope", error_description="The request requires higher privileges than provided by the access token."
+      example: |
+        Bearer error="insufficient_scope", error_description="The request requires higher privileges
+        than provided by the access token."
 
   responses:
     Unauthorized:
@@ -95,7 +96,8 @@ paths:
       summary: Submits an array of user last access information.
       description: |
         This endpoint allows clients to submit an array of user last access information. 
-        Each entry in the array should contain details about a user's last access to TIS data across systems.
+        Each entry in the array should contain details about a user's last access to TIS data across
+        systems.
       security:
         - BearerAuth: [TBC]
       requestBody:

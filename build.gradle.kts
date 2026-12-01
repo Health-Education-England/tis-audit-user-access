@@ -28,24 +28,22 @@ dependencies {
   // Spring Boot starters
   implementation("org.springframework.boot:spring-boot-starter-actuator")
   implementation("org.springframework.boot:spring-boot-starter-webmvc")
-  testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
   implementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server")
-  testImplementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server-test")
-
   implementation("org.springframework.boot:spring-boot-data-commons")  // DB tech is not decided yet
-
-  // Lombok
-  compileOnly("org.projectlombok:lombok")
-  annotationProcessor("org.projectlombok:lombok")
-
   // MapStruct
   val mapstructVersion = "1.6.3"
   implementation("org.mapstruct:mapstruct:${mapstructVersion}")
+  // Sentry App monitoring and reporting
+  implementation("io.sentry:sentry-logback")
+
+  testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
+  testImplementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server-test")
+
+  compileOnly("org.projectlombok:lombok")
+  annotationProcessor("org.projectlombok:lombok")
   annotationProcessor("org.mapstruct:mapstruct-processor:${mapstructVersion}")
   testAnnotationProcessor("org.mapstruct:mapstruct-processor:${mapstructVersion}")
 
-  // Sentry App monitoring and reporting
-  implementation("io.sentry:sentry-logback")
 }
 
 java {

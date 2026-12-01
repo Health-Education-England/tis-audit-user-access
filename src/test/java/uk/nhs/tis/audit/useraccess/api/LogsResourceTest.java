@@ -86,7 +86,7 @@ class LogsResourceTest {
 
     ArgumentCaptor<Pageable> captor = ArgumentCaptor.forClass(Pageable.class);
     verify(logsResource).getAll(captor.capture());
-    assertThat(captor.getValue().getPageNumber()).isEqualTo(0);
+    assertThat(captor.getValue().getPageNumber()).isZero();
     assertThat(captor.getValue().getPageSize()).isEqualTo(1);
   }
 
@@ -123,15 +123,12 @@ class LogsResourceTest {
 
   @Test
   void shouldThrowUnsupportedOperationExceptionForGetAll() {
-    assertThrows(UnsupportedOperationException.class, () -> {
-      logsResource.getAll(Pageable.ofSize(1));
-    });
+    Pageable page = Pageable.ofSize(1);
+    assertThrows(UnsupportedOperationException.class, () -> logsResource.getAll(page));
   }
 
   @Test
   void shouldThrowUnsupportedOperationExceptionForSave() {
-    assertThrows(UnsupportedOperationException.class, () -> {
-      logsResource.saveLogs(List.of());
-    });
+    assertThrows(UnsupportedOperationException.class, () -> logsResource.saveLogs(List.of()));
   }
 }
