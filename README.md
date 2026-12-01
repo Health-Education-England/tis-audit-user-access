@@ -23,7 +23,7 @@ Code quality checking and enforcement is done with the following tools:
 ## Security
 
 Service clients submit requests with an `Authorization: Bearer <access-token>`.
-Tokens must be signed JWTs issued by `OAUTH2_ISSUER_URI` and include `OAUTH2_AUDIENCE`
+Tokens must be signed JWTs issued by `OAUTH2_ISSUER_URI`
 
 Requests without a valid token receive `401 Unauthorized`; valid tokens without the
 required scope receive `403 Forbidden`. All other endpoints, including Actuator, require
