@@ -8,6 +8,8 @@ spring:
     web:
       pageable:
         max-page-size: 100
+  profiles:
+    active: local
   security:
     oauth2:
       resourceserver:
