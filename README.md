@@ -9,7 +9,7 @@ A service for holding and providing aggregated information about users' accessin
 - Java 25
 - Spring Boot
 - Gradle
-- JUnit 5
+- JUnit 6
 
 Boilerplate code is generated with Lombok and MapStruct.
 
@@ -38,3 +38,4 @@ Run the application with `./gradlew bootRun` and run the test suite with
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
+
