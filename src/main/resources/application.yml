@@ -6,7 +6,7 @@ server:
 spring:
   datasource:
     url: jdbc:mysql://${DBHOST}:${DBPORT}/useraccess
-    username: ${DB_USER}
+    username: ${DBUSER}
     password: ${DBPASSWORD}
   data:
     web:
