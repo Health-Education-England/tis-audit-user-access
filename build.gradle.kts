@@ -29,7 +29,9 @@ dependencies {
   implementation("org.springframework.boot:spring-boot-starter-actuator")
   implementation("org.springframework.boot:spring-boot-starter-webmvc")
   implementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server")
-  implementation("org.springframework.boot:spring-boot-starter-data-jpa")  // DB tech is not decided yet
+  implementation("org.springframework.boot:spring-boot-starter-data-jpa")
+
+  runtimeOnly("com.mysql:mysql-connector-j")
   // MapStruct
   val mapstructVersion = "1.6.3"
   implementation("org.mapstruct:mapstruct:${mapstructVersion}")
@@ -39,13 +41,13 @@ dependencies {
   testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
   testImplementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server-test")
   testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
-  testImplementation("org.hsqldb:hsqldb")
+
+  testRuntimeOnly("com.h2database:h2")
 
   compileOnly("org.projectlombok:lombok")
   annotationProcessor("org.projectlombok:lombok")
   annotationProcessor("org.mapstruct:mapstruct-processor:${mapstructVersion}")
   testAnnotationProcessor("org.mapstruct:mapstruct-processor:${mapstructVersion}")
-
 }
 
 java {
