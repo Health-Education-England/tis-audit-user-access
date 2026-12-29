@@ -31,7 +31,7 @@ dependencies {
   implementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server")
   implementation("org.springframework.boot:spring-boot-starter-data-jpa")  // DB tech is not decided yet
   // MapStruct
-  val mapstructVersion = "1.6.3"
+  val mapstructVersion = "1.7.0"
   implementation("org.mapstruct:mapstruct:${mapstructVersion}")
   // Sentry App monitoring and reporting
   implementation("io.sentry:sentry-logback")
